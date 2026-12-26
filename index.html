@@ -751,7 +751,10 @@
 		<span class="footer-separator">｜</span>
         <a class="footer-old" href="https://add1010751.github.io/ice-simulator/" target="_blank" rel="noopener noreferrer">冰機模擬</a>
     </div>
-    <span class="footer-updated">最後更新日期：2026/12/26</span>
+    <div style="margin-left: auto; text-align: right;">
+        <div class="footer-updated">最後更新日期：2026/12/26</div>
+        <div class="footer-updated">累積瀏覽：<span id="visit-count">--</span></div>
+    </div>
 </div>
 
 <script>
@@ -1258,6 +1261,29 @@ function calcTotalScore() {
     if (totalEl) {
         totalEl.textContent = total.toFixed(1);
     }
+}
+</script>
+<script>
+// --- 累積瀏覽人數 (GoatCounter) ---
+const GOATCOUNTER_CODE = 'add1010751';
+
+if (GOATCOUNTER_CODE !== '你的代碼') {
+    const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
+
+    // 記錄本次瀏覽
+    const tracker = document.createElement('script');
+    tracker.async = true;
+    tracker.src = 'https://gc.zgo.at/count.js';
+    tracker.dataset.goatcounter = `${base}/count`;
+    document.body.appendChild(tracker);
+
+    // 讀取本頁累積數字
+    fetch(`${base}/counter/${encodeURIComponent(location.pathname)}.json`)
+        .then(res => res.ok ? res.json() : Promise.reject(res.status))
+        .then(data => {
+            document.getElementById('visit-count').textContent = data.count;
+        })
+        .catch(err => console.warn('瀏覽人數讀取失敗:', err));
 }
 </script>
 </body>
